@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Form</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f2f2;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:400px;
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      font-size:28px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:14px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:12px;
+      font-size:16px;
+      outline:none;
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-bottom:12px;
+    }
+
+    .map-btn{
+      background:#4285F4;
+      color:white;
+    }
+
+    .submit-btn{
+      background:#16a34a;
+      color:white;
+    }
+
+    .map-box{
+      background:#f1f1f1;
+      padding:10px;
+      border-radius:10px;
+      margin-bottom:15px;
+      font-size:14px;
+      word-break:break-word;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Customer Form</h1>
+
+    <form onsubmit="sendWhatsApp(event)">
+
+      <input type="text" id="name" placeholder="Your Name" required>
+
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+
+      <input type="email" id="email" placeholder="Email Address" required>
+
+      <textarea id="address" placeholder="Your Address" required></textarea>
+
+      <div class="map-box" id="locationText">
+        No location selected
+      </div>
+
+      <button 
+        type="button" 
+        class="map-btn"
+        onclick="openMap()">
+        Set Location From Google Map
+      </button>
+
+      <button 
+        type="submit" 
+        class="submit-btn">
+        Submit
+      </button>
+
+    </form>
+
+  </div>
+
+  <script>
+
+    let userLocation = "No location selected";
+
+    function openMap() {
+
+      if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(function(position) {
+
+          let lat = position.coords.latitude;
+          let lon = position.coords.longitude;
+
+          userLocation =
+            "https://www.google.com/maps?q=" + lat + "," + lon;
+
+          document.getElementById("locationText").innerHTML =
+            userLocation;
+
+          window.open(userLocation, "_blank");
+
+        }, function() {
+          alert("Location permission denied.");
+        });
+
+      } else {
+        alert("Geolocation is not supported.");
+      }
+    }
+
+    function sendWhatsApp(event) {
+
+      event.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let phone = document.getElementById("phone").value;
+      let email = document.getElementById("email").value;
+      let address = document.getElementById("address").value;
+
+      let message =
+`New Customer Details
+
+Name: ${name}
+
+Phone: ${phone}
+
+Email: ${email}
+
+Address: ${address}
+
+Location: ${userLocation}`;
+
+      let whatsappURL =
+"https://wa.me/917811074014?text=" + encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank");
+    }
+
+  </script>
+
+</body>
+</html>
